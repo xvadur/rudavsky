@@ -1,0 +1,30 @@
+.sc-stage{background:radial-gradient(ellipse at 32% 48%,#13374b66,transparent 58%),linear-gradient(100deg,#03082166,#030918f7 73%),url(/art/sky.webp) center/cover;display:grid;grid-template-columns:56fr 44fr;border:1px solid #625030;border-radius:8px;align-items:center;overflow:hidden}
+.sc-orbit{display:grid;place-items:center}
+.sc-face{aspect-ratio:1;position:relative;width:min(100%,82vh);padding:0;margin:auto;isolation:isolate}
+.sc-face canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.sc-face .sc-art{inset:10%;width:80%;height:80%;opacity:.84}
+.sc-data{padding:clamp(22px,3vw,54px) clamp(26px,4.2vw,64px) clamp(22px,3vw,54px) 2vw;min-width:0}
+.sc-data h1{font-size:clamp(38px,3.8vw,60px);margin:7px 0 15px}
+.sc-live{display:flex;align-items:center;color:var(--soft);gap:8px;font-size:14px}
+.sc-live span{flex:none;width:7px;height:7px;border-radius:50%;background:#fdce80}
+.sc-live .on{background:#80edd4;box-shadow:0 0 13px #47fdce}
+.sc-time{font:450 clamp(49px,5.75vw,94px)/1.13 var(--font);display:block;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--gold);margin-block:5px 14px}
+.sc-read{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px;border-block:1px solid #44515e;padding:12px 0 15px}
+.sc-read b{display:block;font:480 clamp(18px,1.58vw,26px) var(--sans);font-variant-numeric:tabular-nums}
+.levi .sc-read small{display:block;margin-bottom:4px;color:#b5c5d3;font-size:11px}
+.sc-modes,.sc-buttons{display:flex;align-items:center;gap:10px}
+.sc-modes{margin:19px 0 15px}
+.sc-modes button,.sc-buttons button:not(.primary){border:1px solid #646050;background:#051122c7;border-radius:6px;min-height:44px;gap:6px;flex:auto;font-size:15px}
+.sc-buttons .primary{font-size:19px;min-height:44px;gap:7px;flex:1;padding-inline:12px}
+.sc-buttons .primary svg{width:16px;height:16px}
+.sc-buttons button:hover,.sc-modes button:hover{border-color:var(--gold)}
+.sc-film{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.sc-film button,.sc-fragment{aspect-ratio:1;background:url(/art/rubin.jpg) center/400% 400% no-repeat;border-radius:3px}
+.levi .sc-film button{opacity:.55}
+.levi .sc-film button:hover,.levi .sc-film button[aria-pressed=true]{opacity:1;background-image:url(/art/rubin.jpg);background-size:400% 400%;outline:2px solid #fff3cc;outline-offset:0}
+.sc-data input{display:block;width:100%;margin:4px 0;height:36px;accent-color:var(--gold);cursor:ew-resize}
+.sc-note{margin-top:14px;font-size:14px;min-height:3em;color:#bdcfda}
+.sc-note strong{color:var(--gold);white-space:pre;padding-right:6px}
+.sc-mural{text-align:center}.sc-fragment{width:min(235px,64%);margin:0 auto 15px}
+@media(max-width:980px){.sc-stage{grid-template-columns:1.2fr 1fr}.sc-data{padding-inline:0 19px}.sc-buttons,.sc-modes{gap:6px}.sc-buttons button:not(.primary){font-size:14px}.sc-buttons .primary{font-size:16px}}
+@media(max-width:760px){.sc-stage{display:flex;flex-direction:column;align-items:stretch;padding:18px 0 6px}.sc-data{display:contents}.sc-data>:is(h1,small,.sc-live,.sc-time){order:-2;text-align:center;justify-content:center}.sc-data h1{margin-bottom:7px}.sc-time{margin:0}.sc-face{width:min(100%,450px)}.sc-data>:is(.sc-film,.sc-modes,.sc-read,.sc-buttons,.sc-note,input){margin-inline:14px}.sc-data input{width:calc(100% - 28px)}.sc-live{font-size:12px}.sc-read{gap:6px}.levi .sc-read small{letter-spacing:.05em;font-size:10px}.sc-modes button{font-size:13px}.sc-buttons .primary{padding:8px}.sc-note{font-size:12px}}

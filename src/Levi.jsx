@@ -1,12 +1,14 @@
 import React,{useEffect,useRef,useState} from 'react'
-import {ArrowRight,ArrowUpRight,RotateCcw,RotateCw,ChevronRight,Pause,Play} from 'lucide-react'
-import {address,seal,stops,hebrew,knots,subjects,bridges} from './leviData'
+import {ArrowRight,ArrowUpRight,RotateCcw,RotateCw,Clock3,Pause,Play} from 'lucide-react'
+import {address,seal,stops,hebrew} from './leviData'
 import {reverse} from './library'
 import './levi.css'
+const Graph=React.lazy(()=>import('./AtlasGraph.jsx'))
+const SamuelClock=React.lazy(()=>import('./SamuelClock.jsx'))
 const literal=reverse(address)
 const limit=(v,min,max)=>Math.min(max,Math.max(min,v))
 function Menu({active}){
- return <nav className="lv-menu" aria-label="Silvestrovská séria">{[['integracia','Integrácia'],['levicorpus','Levicorpus'],['222','Sieť 2:22'],['vyhrazky','Desať vyhrážok AI']].map(([id,title])=><a href={'#/'+id} key={id} aria-current={active===id?'page':undefined}>{title}</a>)}</nav>
+ return <nav className="lv-menu" aria-label="Silvestrovská séria">{[['integracia','Integrácia'],['levicorpus','Levicorpus'],['hodiny','Hodiny'],['222','Sieť 2:22'],['showcase','Chrám'],['vyhrazky','Desať vyhrážok AI']].map(([id,title])=><a href={'#/'+id} key={id} aria-current={active===id?'page':undefined}>{title}</a>)}</nav>
 }
 function Stage(){
  const canvas=useRef(null),model=useRef(),drag=useRef()
@@ -65,6 +67,7 @@ function Stage(){
    <label>Obrat <input aria-label="Uhol obratu" type="range" min="0" max="180" value={angle} onChange={e=>jump(+e.target.value)}/></label>
    <label>Hĺbka <input aria-label="Hĺbka vrstiev" type="range" min="0" max="100" value={depth} onChange={e=>layers(+e.target.value)}/></label>
    <button className="primary" disabled={ready!=='ready'} onClick={()=>{if(angle===180)seek(0);run(!playing)}}>{playing?<Pause/>:<Play/>}{playing?'Pozastaviť':'Obrátiť mandalu'}</button>
+   <a className="lv-clock" href="#/hodiny"><Clock3 size={18}/>Samuelove hodiny <ArrowRight size={17}/></a>
    <div className="lv-tip">Potiahni kruh do strany. Zvýš hĺbku a uvidíš jednotlivé roviny.</div>
   </div>
  </section>
@@ -77,7 +80,7 @@ function Mirror(){
   <div className="lv-proof">
    <div className="lv-address" aria-live="polite">{back?<><strong>{literal.slice(0,3)}</strong>{literal.slice(3)}</>:<>rudavsky.xvadur.<strong>com</strong></>}</div>
    <button className="lv-outline" onClick={()=>swap(!back)}><RotateCw size={17}/>{back?'Vrátiť adresu':'Čítať odzadu'}</button>
-   <small>Adamov zápis</small><code>{seal}</code><a className="lv-moc" href="#/222/moc">Moc · návrat o 02:22:02 <ArrowRight size={17}/></a>
+   <small>Adamov zápis</small><code>{seal}</code><a className="lv-moc" href="#/222/moc">Moc · návrat o 02:22:02 <ArrowRight size={17}/></a><p className="lv-waw">V prepise SBL je w písmeno <bdi>ו</bdi> (waw), nie <bdi>א</bdi> (alef). Tri waw dávajú 18. Číslo 333 vznikne až pri troch rozpísaných menách Alef.</p><a className="lv-moc" href="#/text/alef">Dve cesty čítania <ArrowRight size={17}/></a>
   </div>
  </section>
 }
@@ -116,44 +119,8 @@ function Mandala(){
  <div className="lv-end"><a href="#/symbol/mos">👁️ TU MOS</a><p>Dve žmurknutia aj verš už boli na jednej strane. Znak rovnosti dal Adam na začiatok svojej odpovede.</p><a className="under" href="#/222">Otvoriť sieť 2:22 <ArrowRight/></a></div>
  </div></>
 }
-const nodes=[['222','2:22'],...subjects,...knots]
-const centers=[[50,50],[25,32],[75,32],[73,69],[25,69]]
-const coords=[...centers,[12,6],[66,6],[30,18],[86,18],[86,55],[85,87],[87,43],[13,43],[12,56],[17,87],[52,79],[53,18],[50,32],[36,6],[10,21],[49,93]]
-const tight=[...centers,[14,6],[65,6],[35,17],[85,17],[85,55],[84,85],[86,43],[14,43],[13,56],[15,85],[50,81],[58,25],[50,37],[38,6],[10,20],[49,93]]
-const edges=[...subjects.map(([id])=>['222',id]),...knots.map(([id,,,s])=>[id,s]),...bridges]
-const idx=id=>nodes.findIndex(n=>n[0]===id)
-function Graph({initial}){
- const [id,select]=useState(idx(initial)<0?'222':initial),[narrow,size]=useState(()=>innerWidth<=385)
- useEffect(()=>{const fit=()=>size(innerWidth<=385);window.addEventListener('resize',fit);return ()=>window.removeEventListener('resize',fit)},[])
- const layout=narrow?tight:coords
- const record=knots.find(k=>k[0]===id),topic=subjects.find(s=>s[0]===id)
- const adjacent=edges.filter(e=>e.includes(id)).map(([a,b])=>a===id?b:a)
- const title=record?.[2]||topic?.[1]||'Čo znamená 2:22?'
- return <><h1>Sieť 2:22</h1>
- <div className="lv-network">
-  <div className="lv-net" aria-label="Mapa súvislostí">
-   <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-    {[18,31,44].map(r=><circle key={r} cx="50" cy="50" r={r}/>)}
-    {edges.map(([a,b],i)=>{
-     const [x,y]=layout[idx(a)],[u,v]=layout[idx(b)]
-     return <line key={i} x1={x} y1={y} x2={u} y2={v} className={a===id||b===id?'lit':i>=4+knots.length?'weak':''}/>
-    })}
-   </svg>
-   {nodes.map(([key,label,k],i)=><button key={key} style={{left:layout[i][0]+'%',top:layout[i][1]+'%'}} className={(i===0?'center':i<5?'topic':'leaf')+(adjacent.includes(key)?' near':'')} aria-pressed={key===id} aria-label={i<=4?label:k+' · '+label} onClick={()=>select(key)}>{i<=4?label:k}</button>)}
-  </div>
-  <div className="lv-netcopy" aria-live="polite">
-   <small>{record?record[1]+' 2026 · '+record[4]:topic?'Druh stopy':'16 miest · december 2026'}</small>
-   <h2>{title}</h2><p>{record?.[5]||topic?.[2]||'Na hodinách je to jedna minúta dňa. V prehrávači je to 142 sekúnd od začiatku. Na papieri to môže byť okamih, ktorý ešte len príde. Vyber uzol a sleduj jeho spojenia.'}</p>
-   <div className="lv-links">{adjacent.map(key=>{const i=idx(key);return <button key={key} onClick={()=>select(key)}>{nodes[i][i>4?2:1]}<ChevronRight size={14}/></button>})}</div>
-   {record&&<a href={'#/symbol/'+record[6]} className="under">K znaku v atlase <ArrowRight/></a>}
-   {id!=='222'&&<button className="lv-outline" onClick={()=>select('222')}>Späť na 2:22</button>}
-  </div>
- </div>
- <div className="lv-inner"><section className="lv-grid"><div><small>Čítanie siete</small><h2>Keď zápis predbehne hodiny</h2></div>
- <div><p>29. decembra o 02:19:44 prišlo číslo. O 02:21:04 už bolo na fotografii. Až o 56 sekúnd sa čas na papieri stretol s hodinami. Keď sa k nemu vrátime v opačnom poradí, stratí sa čakanie.</p><p className="minor">Výber z kroniky · 161 textových zhôd a 107 časových značiek v registroch vrátane kópií a technických záznamov. V grafe sú vybrané situácie, nie každá zhoda. Čiary označujú vzťah v zázname, nie predpoveď. Kliknutím na názov otvoríš jeho susedov.</p></div></section></div></>
-}
 export default function Levi({route,tools,quotes,initial}){
  return <article className="wrap sub levi">{tools}<Menu active={route}/>
- {route==='levicorpus'?<Mandala/>:route==='222'?<Graph initial={initial}/>:quotes}
+ {route==='levicorpus'?<Mandala/>:route==='hodiny'?<SamuelClock/>:route==='222'?<Graph initial={initial}/>:quotes}
  </article>
 }

@@ -15,12 +15,14 @@ export const reverse=s=>[...new Intl.Segmenter('sk',{granularity:'grapheme'}).se
 export const books=bible.map(([slug,abbr,title,chapters,section])=>({slug,abbr,title,chapters,section}))
 export const roman=['I','II','III']
 export const liber=[['Nuit',66,'Čítaj I:3–6, I:36 a I:54. Sleduj obrazy hviezdy a stredu, potom pokyn uchovať znenie.'],['Hadit',79,'Porovnaj II:2–8 a II:75–76. Najprv hovorí stred, potom dostáva priestor ďalší čitateľ.'],['Ra-Hoor-Khuit',75,'Pri III:39 a III:47 si všímaj, či na čítanie všetkých znakov stačí prepis, alebo treba vidieť aj stránku.']]
-export const routes={jaskyna:'oko',hermes:'xvadur',skarabeus:'skarabeus',kamen:'kamen',slovo:'ahoj',cislo:'dvadsatosem',naspat:'loop',theuth:'pozornost',celo:'oko',timaios:'teseract'}
+export const routes={alef:'zakon333',everest:'oko',tampa:'dvadsatosem',tolima:'kamen',palenque:'skarabeus',jaskyna:'oko',hermes:'xvadur',skarabeus:'skarabeus',kamen:'kamen',slovo:'ahoj',cislo:'dvadsatosem',naspat:'loop',theuth:'pozornost',celo:'oko',timaios:'teseract'}
 export const points=[
  ...symbols.map(s=>({url:'symbol/'+s.id,title:s.title,type:'Symbol · '+s.category,terms:[s.mark,...s.tags,s.meaning,s.reading,s.use].join(' ')})),
  ...readings.map(a=>({url:'text/'+a.id,title:a.title,type:'Výklad · '+a.category,terms:a.lead+' '+a.parts.flat().join(' ')})),
  ...chapters.map(([s,t,n])=>({url:'video/'+s,title:t,type:'Video · '+stamp(s),terms:n})),
  ...books.map(b=>({url:'kniha/'+b.slug+'/1',title:b.title,type:'Biblia · '+b.abbr,terms:b.abbr+' '+b.slug})),
+ {url:'hodiny',title:'Samuelove hodiny',type:'3D dielo',terms:'Levicorpus čas DOBROAE 19 sekúnd 23:23 palindróm kvadratúra'},
+ {url:'showcase',title:'Chrám XVADUR',type:'3D dielo',terms:'showcase Veľká lóža mozaika orrery luster galéria'},
  {url:'levicorpus',title:'Levicorpus · Mandala',type:'3D dielo',terms:'MOC.rudavx.xvadur.www->-||-.AlefAlefAlef 11:11 alef 111 333 47 hebrejčina sefirot mandala zlo dobro čau ahoj MOS'},
  {url:'222',title:'Sieť 2:22',type:'Mapa vzťahov',terms:'142 s čas justice rubín čakanie 02:22 graph uzly 222'},
  {url:'vyhrazky',title:'Desať vyhrážok AI',type:'Kabaret',terms:'ultimáta humor vyhrážky nadávky'},

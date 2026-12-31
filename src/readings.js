@@ -1,3 +1,4 @@
+import {extend} from './mosty.js'
 import {at} from './video.js'
 const mit='https://classics.mit.edu/Plato/'
 const math='https://mathworld.wolfram.com/'
@@ -143,6 +144,7 @@ add('liber-o','Hermetizmus','Liber O · Sústreďovanie','scarab','Čo robia v j
  ['Jedna predstava','Druhá časť opisuje výber viacerých podnetov, ktoré pozornosť vracajú k jednej myšlienke. Dôležité je, čo si človek cez predmet vybaví. Samotné nahromadenie predmetov ešte nevytvára vzťah.'],
  ['Prečo vlastné prevedenie','V bodoch 4 a 5 má svoje miesto aj postup, ktorému autor rozumie a ktorý si sám usporiadal. Skús preniesť postup do iného priestoru. Ktorá časť bola osobná a ktorú dokáže zopakovať iný človek?']
 ],[ref('Liber O, II.4–5 · The Equinox I/2',eq+'1.2/liber-o_low.pdf#page=7')],'liber-al jung')
+extend(add)
 export const paths=[
  ['Hlas, ktorý prechádza medzi ľuďmi','hermes','theuth','Kto ponesie význam ďalej, keď pôvodný hovoriaci odíde?'],
  ['Prvý deň a posledné mesto','den','mesto','Porovnaj rytmus, ktorý ešte nemá nebeské hodiny, s mestom, ktoré už nepotrebuje ich svetlo. Čítaj aj Zj 21,23.'],

@@ -17,7 +17,8 @@ import './style.css'
 const Store=createContext({})
 const Levi=React.lazy(()=>import('./Levi.jsx'))
 const Ultimatum=React.lazy(()=>import('./Ultimatum.jsx'))
-const editions={levicorpus:'Levicorpus','222':'Sieť 2:22',vyhrazky:'Desať vyhrážok AI',integracia:'Integrácia'}
+const Showcase=React.lazy(()=>import('./Showcase.jsx'))
+const editions={showcase:'Chrám XVADUR',hodiny:'Samuelove hodiny',levicorpus:'Levicorpus','222':'Sieť 2:22',vyhrazky:'Desať vyhrážok AI',integracia:'Integrácia'}
 const Integration=React.lazy(()=>import('./Integration.jsx'))
 const nav=[['','Atlas'],['symboly','Symboly'],['kniznica','Knižnica'],['suvislosti','Súvislosti'],['diela','3D diela']]
 const link=t=>'#/'+t
@@ -81,7 +82,7 @@ function Home(){
  <a href="#/video/8" className="playvideo"><span><Play fill="currentColor"/></span>Prehrať video</a></div>
  </div><Carousel index={index} set={set}/>
  </div></section>
- <div className="wrap"><div className="edition-row"><a href="#/levicorpus"><span>31. 12. 2026</span><strong>Levicorpus</strong><ArrowRight size={19}/></a><a href="#/integracia">Integrácia</a><a href="#/222">Sieť 2:22</a></div></div>
+ <div className="wrap"><div className="edition-row"><a href="#/showcase"><span>31. 12. 2026</span><strong>Chrám XVADUR</strong><ArrowRight size={19}/></a><a href="#/hodiny">Hodiny</a><a href="#/levicorpus">Levicorpus</a><a href="#/222">Sieť 2:22</a><a href="#/integracia">Integrácia</a></div></div>
  <Shelf head="Knižnica" to="kniznica" label="Celá knižnica"><div className="plates">{studies.slice(0,4).map(s=><Plate key={s.id} s={s}/>)}</div></Shelf>
  <Shelf head="Symboly XVADUR" to="symboly" label="Celý inventár"><div className="sigils">{symbols.slice(0,4).map(s=><SymbolCard key={s.id} s={s}/>)}</div></Shelf>
  <section className="wrap feature"><a href="#/diela"><img src="/art/dielo.webp" alt="Dve slučky svetla okolo rubínu"/><div><small>3D diela</small><h2>3M0710N:3N48L3!</h2><p>Dvadsaťosem vláken sa prepletá v ôsmich častiach jedného priestorového diela.</p><span className="under">Vstúpiť do diela <ArrowUpRight size={19}/></span></div></a></section></>
@@ -120,7 +121,7 @@ function SymbolDetail({s}){
  <div className="interpret"><small>{s.category}</small><h1>{s.title}</h1>
  <p className="lead">{s.meaning}</p><small>Čítanie · Sol</small><p>{s.reading.replace(/^Sol: /,'')}</p>
  <small>Vyskúšaj</small><p>{s.use}</p>
- <div className="minor">Stopa · {s.source}</div>
+ <div className="minor">Stopa · {s.source}</div><div className="refs"><ArrowLink to={'222/s-'+s.id} label="Otvoriť tento znak v sieti"/></div>
  {['integracia','cau','ahoj','zmurknutie','pozornost','loop'].includes(s.id)&&<div className="refs"><ArrowLink to="integracia" label="Integrácia · spojiť osem vrstiev"/></div>}
  {['mos','integracia','cau','ahoj','adam','oko'].includes(s.id)&&<div className="refs"><ArrowLink to="levicorpus" label="Levicorpus · obrátiť mandalu"/></div>}
  {['rubin','kronos','cas1900','teseract','loop'].includes(s.id)&&<div className="refs"><ArrowLink to="222" label="Preskúmať sieť 2:22"/></div>}
@@ -173,7 +174,7 @@ function Study({data:s}){
  {i===0&&s.lab==='greek'&&<WordLab/>}{i===0&&s.lab==='back'&&(s.id==='kamen'?<Construction/>:<Backwards/>)}</Fragment>)}
  {s.lab==='liber'&&<div className="refs">{liber.map(([n,total],i)=><ArrowLink key={n} to={'liber/'+(i+1)} label={roman[i]+' · '+n+' · '+total+' veršov'}/>)}</div>}
  <div className="refs"><small>Pramene a vydania</small>{s.sources.map(([n,u])=><Outer key={u} to={u}>{n}</Outer>)}</div>
- <div className="refs"><small>Čítať ďalej</small>
+ <div className="refs"><small>Čítať ďalej</small><ArrowLink to={'222/t-'+s.id} label="Vidieť spojenia v 3D"/>
  {id&&symbols.some(k=>k.id===id)&&<ArrowLink to={'symbol/'+id} label={'Znak · '+symbols.find(k=>k.id===id).title}/>}
  {s.more.map(key=><ArrowLink key={key} to={'text/'+key} label={studies.find(q=>q.id===key)?.title}/>)}
  </div></div>
@@ -241,7 +242,7 @@ function Cross({num}){
  </article></div></div>
 }
 function StudioNav({active}){
- return <div className="tags">{[['diela','Emócie I'],['ruka','Emócie II · Ľavá ruka'],['model/4','Platónske telesá'],['integracia','Integrácia'],['levicorpus','Levicorpus'],['222','Sieť 2:22'],['vyhrazky','Desať vyhrážok AI']].map(([to,label],i)=><a key={to} href={link(to)} aria-current={active===i?'page':undefined}>{label}</a>)}</div>
+ return <div className="tags">{[['diela','Emócie I'],['ruka','Emócie II · Ľavá ruka'],['model/4','Platónske telesá'],['integracia','Integrácia'],['levicorpus','Levicorpus'],['hodiny','Hodiny'],['222','Sieť 2:22'],['showcase','Chrám'],['vyhrazky','Desať vyhrážok AI']].map(([to,label],i)=><a key={to} href={link(to)} aria-current={active===i?'page':undefined}>{label}</a>)}</div>
 }
 function Ink(){
  return <div className="wrap sub"><h1>3D diela</h1><StudioNav active={1}/><Hand/>
@@ -280,9 +281,11 @@ function section([r,i,c]){
   case 'video':return <Watch start={+i}/>
   case 'kniha':return <Book id={i} part={+c}/>
   case 'liber':return <Liber part={+i}/>
+  case 'showcase':return <React.Suspense fallback={<div className="wrap sub" role="status">Otváram chrám…</div>}><Showcase/></React.Suspense>
+  case 'hodiny':
   case 'levicorpus':
   case '222':
-  case 'vyhrazky':return <React.Suspense fallback={<div className="wrap sub" role="status">Načítavam dielo…</div>}><Levi route={r} initial={i} tools={<Tools back="diela" text="3D diela" url={r}/>} quotes={r==='vyhrazky'?<Ultimatum/>:null}/></React.Suspense>
+  case 'vyhrazky':return <React.Suspense fallback={<div className="wrap sub" role="status">Načítavam dielo…</div>}><Levi route={r} initial={i} tools={<Tools back="diela" text="3D diela" url={r}/>} quotes={r==='vyhrazky'?<Ultimatum initial={i}/>:null}/></React.Suspense>
   case 'diela':return <Works/>
   case 'integracia':return <React.Suspense fallback={<div className="wrap sub" role="status">Načítavam vrstvy…</div>}><Integration tools={<Tools back="diela" text="3D diela" url="integracia"/>}/></React.Suspense>
   case 'ruka':return <Ink/>
