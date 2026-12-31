@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="sk"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'">
+<title>3M0710N:3N48L3! · XVADUR IV</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fffbef;background:#030711;font:15px/1.45 system-ui,-apple-system,sans-serif}
+body,main{--brass:#e8c38b;--hair:rgba(252,233,200,.25);--ivory:#fff5e0;--soft:#aab8bf;--margin:clamp(23px,4.35vw,84px)}
+main{position:relative;width:100%;height:100vh;height:100dvh;min-height:460px;isolation:isolate;overflow:hidden}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+header,footer{position:absolute;left:var(--margin);right:var(--margin);display:flex;align-items:center;justify-content:space-between;pointer-events:none;transition:opacity .32s ease;gap:12px}
+header{top:max(env(safe-area-inset-top),clamp(19px,4vh,58px));align-items:flex-start}
+footer{bottom:max(14px,env(safe-area-inset-bottom),3.7vh);align-items:stretch;flex-direction:column;gap:clamp(12px,2.4vh,30px)}
+header:before,footer:before{content:"";position:absolute;inset:-8vh -15vw -10vh;z-index:-1;background:linear-gradient(180deg,rgba(2,5,12,.87),transparent)}
+footer:before{inset:-5vh -15vw -12vh;background:linear-gradient(0deg,#02050c 24%,rgba(3,5,11,.62) 53%,transparent)}
+button,select{cursor:pointer;pointer-events:auto;font:inherit;color:inherit;background:transparent;border:none;min-height:42px;padding:8px;display:inline-flex;align-items:center;justify-content:center;transition:color .25s,background .25s}
+button:hover,select:hover{color:var(--brass)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #6ddaca;outline-offset:3px}
+svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.top button{width:42px;border-radius:100%}.top button:hover{background:#ffffff0b}
+.mast{display:flex;align-items:center;gap:15px}
+.mast svg{width:49px;height:56px;color:var(--brass);stroke-width:1.25}
+.name{font:500 11px/1.25 system-ui;letter-spacing:.31em;color:var(--brass);margin-bottom:5px}
+h1{font:400 clamp(18px,2vw,33px)/1.15 "Iowan Old Style",Georgia,serif;letter-spacing:.065em;margin:0}
+label.pick{position:relative;display:inline-flex;align-items:center;pointer-events:auto}
+.pick:after{content:"";position:absolute;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);right:9px;top:calc(50% - 5px);pointer-events:none}
+select{appearance:none;padding:7px 22px 7px 7px;letter-spacing:.02em;font-size:13px;border-radius:5px}
+option{background:#0b141a}
+.notes{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.scene{max-width:min(620px,74vw);text-shadow:0 1px 13px #030711}
+.lit{font:500 clamp(10px,.87vw,13px)/1.3 system-ui;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);white-space:pre}
+h2{font:italic 400 clamp(33px,4.2vw,72px)/1.04 "Iowan Old Style",Georgia,serif;letter-spacing:-.036em;padding:.1em 0;margin:0}
+.verse{font-weight:370;letter-spacing:.01em;font-size:clamp(13px,1.05vw,19px);color:var(--ivory)}
+.transport{display:flex;align-items:center;gap:17px}
+.play{min-width:44px;width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);color:var(--ivory)}.play:hover{border-color:var(--brass)}
+.play svg{width:17px;height:17px}.play .on{display:none}.paused .play .on{display:block}.paused .play .off{display:none}
+.clock{font:500 12px/1.25 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:.025em;white-space:nowrap}.dim{color:#9aa3ae}
+.timeline{position:relative;flex:auto;min-width:110px;display:flex;align-items:center;height:42px;pointer-events:auto}
+.timeline:before{background:linear-gradient(90deg,var(--brass) var(--pos),#fff3d648 var(--pos));height:2px;width:100%;content:"";position:absolute}
+input{cursor:ew-resize;appearance:none;background:transparent;position:absolute;inset:0;display:block;width:100%;height:100%;margin:0}
+input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#ffe5bd;box-shadow:0 0 15px #fd91538c}
+input::-moz-range-thumb{width:12px;height:12px;background:#ffe5bd;border:0;border-radius:50%}
+.tick{position:absolute;top:50%;height:9px;width:1px;background:#e8c38b87;transform:translateY(-50%);pointer-events:none}
+.acts{display:flex;pointer-events:auto;gap:4px;justify-content:flex-end;margin-bottom:-6px}
+.acts button{font:400 15px/1.1 Georgia,serif;position:relative;width:45px;padding:0;color:#c3c4c6;border-radius:7px}
+.acts button.on{color:#ffda9d;background:#f8bf5c0c}
+.acts button.on:after{content:"";position:absolute;bottom:2px;width:16px;height:1px;background:var(--brass)}
+.acts button:hover{color:white;background:#ffffff0c}
+button[aria-pressed=true]{color:#e8c38b}
+dialog{background:#0a141c;color:#f5eddf;padding:0;width:min(92vw,650px);max-height:85dvh;border:1px solid #97826788;box-shadow:0 24px 70px #000b;border-radius:14px}
+dialog::backdrop{background:#01040be1;backdrop-filter:blur(8px)}
+article{padding:24px clamp(22px,4vw,48px) 36px}article p{font-size:15px;color:#ccd4d5;line-height:1.62}article h3{font:400 27px/1.13 Georgia,serif;margin:23px 0 13px;color:var(--ivory)}
+article small{font-size:13px;line-height:1.5;color:#abb8be}.theory{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.theory b{font-weight:500;color:var(--brass)}
+.close{position:sticky;top:12px;float:right;background:#0a141c;border-radius:50%;width:44px;margin-right:12px}
+.error{position:absolute;inset:42% 12%;text-align:center;z-index:10}
+label.pick.tiny{display:none}.pure header,.pure footer{opacity:0;visibility:hidden}.pure canvas{cursor:none}
+@media(max-width:940px){.acts button{width:35px}.acts{gap:0}.notes{gap:5px}.transport{gap:12px}.top{gap:2px}}
+@media(max-width:745px){.acts{display:none}label.pick.tiny{display:flex}.top>.desktop,.desktop{display:none}.mast{gap:8px}.mast svg{width:32px;height:42px}.top{gap:0}header{gap:3px}.name{font-size:9px}.top button{width:37px}.top select{font-size:12px}.scene{max-width:100%}.transport{gap:9px}.notes{align-items:flex-start}.tiny select{max-width:115px;font-size:13px}.verse{max-width:90vw;min-height:2.9em}.transport .clock{font-size:11px}.tiny{position:absolute;right:0;top:-9px}footer{gap:12px}.lit{max-width:58vw}.timeline{min-width:64px}.play{height:42px;min-width:42px}.scene h2{margin-top:5px}.pick select{padding-left:3px}}
+@media(max-width:510px){.mast svg,.transport .dim{display:none}.top button{width:32px}.top select{font-size:11px;max-width:92px}body,main{--margin:17px}h1{font-size:15px}.name{letter-spacing:.22em}.scene h2{font-size:38px}.pick select{max-width:112px}.transport .pick{display:none}}
+@media(max-width:365px){.top button[data-id=full]{display:none}.top button{width:31px}.top select{max-width:82px}.mast h1{font-size:13px}}
+@media(max-height:560px) and (orientation:landscape){main{min-height:300px}header{top:9px}footer{bottom:6px;gap:0}.mast>svg,.top>.desktop,.verse,.acts{display:none}.tiny{display:flex!important;position:absolute;right:0;top:6px}h1{font-size:17px}h2{font-size:30px!important}.name{margin-bottom:1px}.scene h2{margin-top:0}.transport{gap:10px}}
+</style></head>
+<body><main id="e28" data-id="art">
+<canvas data-id="stage" aria-label="Priestorová plastika z 28 žiarivých dráh okolo rubínu. Ťahaním otáčaj, kolieskom alebo dvoma prstami približuj."></canvas>
+<header>
+<div class="mast">
+<svg viewBox="0 0 56 60" aria-hidden="true"><path d="M28 3V57M22 10l6-7 6 7m-6 39C20 49 15 42 15 34V15m-4 5 4-5 4 5m9 29c8 0 13-7 13-15V15m-4 5 4-5 4 5"/><path d="M28 30C2 4-6 55 18 39c7-4 13-15 20-18 25-13 16 35-10 9Z" stroke-width="2"/><circle cx="28" cy="30" r="3" fill="currentColor"/></svg>
+<div><div class="name">XVADUR  ·  IV</div><h1>3M0710N:3N48L3!</h1></div>
+</div>
+<div class="top">
+<label class="pick"><select data-id="view" aria-label="Pohľad"><option value="0">Let kamery</option><option value="1">Voľný pohľad</option><option value="2">Z oka</option></select></label>
+<button class="desktop" data-id="home" title="Pôvodný pohľad · Home" aria-label="Pôvodný pohľad"><svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 1 0 2-6l-2 2m.2-5v5h5"/></svg></button>
+<button class="desktop" data-id="shot" title="Uložiť okamih ako PNG" aria-label="Uložiť záber"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button data-id="more" title="Príbeh a matematika" aria-label="Príbeh a matematika"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m-.02-9v.4" stroke-width="2"/></svg></button>
+<button data-id="full" title="Celá obrazovka" aria-label="Celá obrazovka"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></button></div>
+</header>
+<footer>
+<div class="notes">
+<div class="scene" aria-live="polite" aria-atomic="true"><div class="lit" data-id="sceneCode"></div><h2 data-id="emotion"></h2><div class="verse" data-id="verse"></div></div>
+<div class="acts" role="group" aria-label="Osem častí">
+<button data-k="0" aria-label="I Túžba">I</button><button data-k="1" aria-label="II Radosť">II</button><button data-k="2" aria-label="III Dojatie">III</button><button data-k="3" aria-label="IV Neha">IV</button><button data-k="4" aria-label="V Úžas">V</button><button data-k="5" aria-label="VI Sústredenie">VI</button><button data-k="6" aria-label="VII Hnev">VII</button><button data-k="7" aria-label="VIII Rozpoznanie">VIII</button></div>
+<label class="pick tiny"><select data-id="scene" aria-label="Časť"></select></label></div>
+<div class="transport">
+<button data-id="play" class="play" aria-label="Pozastaviť"><svg class="off" viewBox="0 0 18 18"><path d="M6 3.5v11m6-11v11" stroke-width="3"/></svg><svg class="on" viewBox="0 0 18 18"><path fill="currentColor" d="M5 3l10 6-10 6Z"/></svg></button>
+<div class="clock"><span data-id="pos">00:00</span><span class="dim"> / 01:16</span></div>
+<div class="timeline"><i class="tick" style="left:12.5%"></i><i class="tick" style="left:25%"></i><i class="tick" style="left:37.5%"></i><i class="tick" style="left:50%"></i><i class="tick" style="left:62.5%"></i><i class="tick" style="left:75%"></i><i class="tick" style="left:87.5%"></i><input aria-label="Čas v cykle" type="range" min="0" max="76" step=".01" value="0" data-id="seek"></div>
+<label class="pick"><select data-id="speed" aria-label="Rýchlosť"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select></label>
+<button data-id="frame" aria-label="Teserakt aj mimo šiestej časti" title="Teserakt aj mimo šiestej časti" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM8 8h8v8H8zM3 3l5 5m8 8 5 5M3 21l5-5m8-8 5-5"/></svg></button>
+<button data-id="pure" title="Iba dielo · H" aria-label="Iba dielo"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
+</div></footer>
+<dialog data-id="info"><button data-id="back" class="close" aria-label="Zavrieť"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button><article>
+<div class="name">XVADUR  ·  IV</div>
+<h3>Dva konce, jeden dotyk.</h3>
+<p>Umelecká štúdia emócie v pohybe. Dve slučky sa na okamih zmenia na okuliare, tie sa po obrate rozpadnú a z ich obrysov sa zrodí ďalší tvar.</p>
+<p>Jediná zlatá minca preletí nad obrubami. V každej ďalšej scéne zostáva tých istých 28 vláken.</p>
+<div class="theory"><b>ADAM + HAPEN MAKER</b> 4 + 10 = 14</div>
+<div class="theory"><b>RUDAVSKÝ + XVADUR</b> 8 + 6 = 14</div>
+<h3>Ako dielo čítať</h3>
+<p>Štyri 19-sekundové obehy nadväzujú na Samuelove hodiny. Každý má dva hlasy po 9,5 s. Ťahom obídeš objekt, kolieskom alebo dvomi prstami sa priblížiš. <b>Z oka</b> ťa postaví do stredu. Tlačidlo s kockou ponechá teserakt aj mimo šiestej časti. Oko skryje ovládanie, klik ho vráti.</p>
+<p>Python vytvoril 16 priestorových polôh. Na prechode z kružníc do teseraktu sa dvojica komplexných čísel (u, v) pohybuje po sfére |u|² + |v|² = 1. Rotácia SU(2) zachováva túto normu. Z vláken vznikajú uzly; v štvrtej súradnici sa preklápa vnútro a vonkajšok kocky. Pri hneve sa do pohybu pridajú kmity 3, 5 a 7. Na konci sa vráti prvá krivka.</p>
+<p>Úžas vychádza z kružidla s polomerom 2,3 cm. V časti Neha sa dvojúder opakuje ako spomienka na počúvanie srdca. Nie je to nameraný pulz. Rubín je v strede slučiek. Pri pohľade zvnútra stojíš na jeho mieste.</p>
+<small>Medzerník · pauza &nbsp; / &nbsp; 1 – 8 · časti &nbsp; / &nbsp; V · pohľad &nbsp; / &nbsp; H · iba dielo &nbsp; / &nbsp; Home · návrat<br><br>XVADUR · príbeh, kresby, symboly<br>Golem7:Main · matematika, réžia a kód &nbsp; / &nbsp; 30. 12. 2026</small>
+</article></dialog>
+<div hidden class="error" data-id="error">WebGL 2 sa nespustilo. Otvor dielo v prehliadači s grafickou akceleráciou alebo použi film.</div>
+</main>
+<script src="/pohyb.js"></script>
+</body></html>
