@@ -21,6 +21,7 @@ export const points=[
  ...readings.map(a=>({url:'text/'+a.id,title:a.title,type:'Výklad · '+a.category,terms:a.lead+' '+a.parts.flat().join(' ')})),
  ...chapters.map(([s,t,n])=>({url:'video/'+s,title:t,type:'Video · '+stamp(s),terms:n})),
  ...books.map(b=>({url:'kniha/'+b.slug+'/1',title:b.title,type:'Biblia · '+b.abbr,terms:b.abbr+' '+b.slug})),
+ {url:'autogrimoar',title:'Autogrimoár · 231 brán',type:'Nástroj',terms:'Crowley 777 goetia sefirot hermetic cloud raziel tarot matica hebrejčina výklad pečať zaklínadlo'},
  {url:'hodiny',title:'Samuelove hodiny',type:'3D dielo',terms:'Levicorpus čas DOBROAE 19 sekúnd 23:23 palindróm kvadratúra'},
  {url:'showcase',title:'Chrám XVADUR',type:'3D dielo',terms:'showcase Veľká lóža mozaika orrery luster galéria'},
  {url:'levicorpus',title:'Levicorpus · Mandala',type:'3D dielo',terms:'MOC.rudavx.xvadur.www->-||-.AlefAlefAlef 11:11 alef 111 333 47 hebrejčina sefirot mandala zlo dobro čau ahoj MOS'},

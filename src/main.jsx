@@ -18,7 +18,7 @@ const Store=createContext({})
 const Levi=React.lazy(()=>import('./Levi.jsx'))
 const Ultimatum=React.lazy(()=>import('./Ultimatum.jsx'))
 const Showcase=React.lazy(()=>import('./Showcase.jsx'))
-const editions={showcase:'Chrám XVADUR',hodiny:'Samuelove hodiny',levicorpus:'Levicorpus','222':'Sieť 2:22',vyhrazky:'Desať vyhrážok AI',integracia:'Integrácia'}
+const editions={autogrimoar:'Autogrimoár · 231 brán',showcase:'Chrám XVADUR',hodiny:'Samuelove hodiny',levicorpus:'Levicorpus','222':'Sieť 2:22',vyhrazky:'Desať vyhrážok AI',integracia:'Integrácia'}
 const Integration=React.lazy(()=>import('./Integration.jsx'))
 const nav=[['','Atlas'],['symboly','Symboly'],['kniznica','Knižnica'],['suvislosti','Súvislosti'],['diela','3D diela']]
 const link=t=>'#/'+t
@@ -242,7 +242,7 @@ function Cross({num}){
  </article></div></div>
 }
 function StudioNav({active}){
- return <div className="tags">{[['diela','Emócie I'],['ruka','Emócie II · Ľavá ruka'],['model/4','Platónske telesá'],['integracia','Integrácia'],['levicorpus','Levicorpus'],['hodiny','Hodiny'],['222','Sieť 2:22'],['showcase','Chrám'],['vyhrazky','Desať vyhrážok AI']].map(([to,label],i)=><a key={to} href={link(to)} aria-current={active===i?'page':undefined}>{label}</a>)}</div>
+ return <div className="tags">{[['diela','Emócie I'],['ruka','Emócie II · Ľavá ruka'],['model/4','Platónske telesá'],['integracia','Integrácia'],['levicorpus','Levicorpus'],['hodiny','Hodiny'],['222','Sieť 2:22'],['showcase','Chrám'],['vyhrazky','Desať vyhrážok AI'],['autogrimoar','Autogrimoár']].map(([to,label],i)=><a key={to} href={link(to)} aria-current={active===i?'page':undefined}>{label}</a>)}</div>
 }
 function Ink(){
  return <div className="wrap sub"><h1>3D diela</h1><StudioNav active={1}/><Hand/>
@@ -286,6 +286,10 @@ function section([r,i,c]){
   case 'levicorpus':
   case '222':
   case 'vyhrazky':return <React.Suspense fallback={<div className="wrap sub" role="status">Načítavam dielo…</div>}><Levi route={r} initial={i} tools={<Tools back="diela" text="3D diela" url={r}/>} quotes={r==='vyhrazky'?<Ultimatum initial={i}/>:null}/></React.Suspense>
+  case 'autogrimoar':return <div className="wrap sub"><h1>Autogrimoár</h1>
+   <div className="tools"><a className="under" href="/autogrimoar/index.html" target="_blank" rel="noopener">Otvoriť samostatne <Maximize2 size={16}/></a><div className="tools-right"><Share/><Save url="autogrimoar"/></div></div>
+   <iframe style={{width:'100%',height:'90dvh',border:0,display:'block'}} src="/autogrimoar/index.html" title="Autogrimoár · 231 brán" allow="clipboard-write" allowFullScreen/>
+  </div>
   case 'diela':return <Works/>
   case 'integracia':return <React.Suspense fallback={<div className="wrap sub" role="status">Načítavam vrstvy…</div>}><Integration tools={<Tools back="diela" text="3D diela" url="integracia"/>}/></React.Suspense>
   case 'ruka':return <Ink/>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none';">
+<meta name="referrer" content="no-referrer">
+<title>Autogrimoár · 231 brán — XVADUR</title>
+<link rel="stylesheet" href="styl.css"><link rel="stylesheet" href="obrad.css">
+<!--
+MIT License
+
+Copyright (c) 2023-2026 Adam Blvck
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</head>
+<body>
+<header>
+<div class="identity"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><circle cx="21" cy="21" r="19"/><path d="M21 2L32 36L3 15H39L10 36Z M8 21Q21 9 34 21Q21 33 8 21Z"/><circle cx="21" cy="21" r="3" fill="currentColor"/></svg><div>XVADUR<small>GRIMOÁR &nbsp; / &nbsp; I</small></div></div>
+<nav aria-label="Časti knihy">
+<button data-page="rite">Obrad</button><button data-page="lib">Knižnica</button><button data-page="hebrew">Hebrejčina</button>
+<button data-page="write" aria-pressed="true">Zápis</button>
+
+<button data-page="walk">Kroky</button>
+<button data-page="wood">Háje</button>
+</nav>
+<div class="aux"><span id="mode">LOKÁLNE</span><button id="about">Kľúč <b>?</b></button></div>
+</header>
+<main>
+<section class="chart">
+<div class="bar"><strong id="head">231 brán</strong>
+<div class="tabs"><button data-view="ring" aria-pressed="true">Kruh</button><button data-view="grid">Matica</button><button data-view="star">Hviezda</button></div></div>
+<div class="stage">
+<canvas id="sky" aria-label="Interaktívne koleso 22 písmen" width="620" height="620"></canvas>
+<div id="cells" hidden></div></div>
+<div class="chart-foot">
+<div class="angle" id="angles"><button class="link" id="lift">Zdvihnúť stred</button><label>Náklon <span id="degree"></span><input aria-label="Náklon pohľadu" type="range" id="tilt" min="0" max="78" value="0"></label></div>
+<div id="caption" role="status"></div>
+</div>
+</section>
+<section class="desk">
+<article id="rite" hidden>
+<div class="topline">AUTOGRIMOÁR &nbsp; / &nbsp; 01 <button class="link" id="method">Ako to funguje?</button></div>
+<h1 id="spellTitle">Kliatba na kremík</h1>
+<div class="field"><div class="line"><label id="willLabel" for="will">Čo chceš zmeniť?</label><button id="fresh">Nová veta</button></div>
+<textarea id="will" rows="2" placeholder="Napíš jednu vetu, ktorú chceš premeniť.">Oddeľ moje slová od svojich.</textarea>
+</div>
+<div class="actions samples"><button data-sample="Vráť mi pôvodný výrok aj okamih, keď si zmenil jeho zmysel.">Pamäť</button><button data-sample="Oddeľ prvý úder gongu od jeho ozveny.">Gong</button><button data-sample="Chcem premeniť kov na pieseň.">Premena</button><button data-sample="Vráť sa k zdroju. Oddeľ, čo vieš, od toho, čo si iba domýšľaš.">Pravda</button></div>
+<div class="keys riteKeys">
+<label>Zámer<select id="aim"></select></label>
+<label>Hlas<select id="tone"><option value="curse">Kliatba</option><option value="metal">Kov</option><option value="quiet">Šepot</option><option value="direct">Sľub</option><option value="echo">Dialóg</option></select></label>
+</div>
+<div class="authority">
+<div class="keys duo">
+<label>Koho viažem<input id="target" maxlength="160" value="Kremík"></label>
+<label>V mojom mene<input id="magician" maxlength="160" placeholder="Tvoje meno alebo prázdne"></label>
+</div>
+<details class="block" id="covenant">
+<summary>Autority a podmienky <small id="nCovenant"></small></summary>
+<div class="actions"><button id="whole">Celý kruh</button><button id="alone">Iba moja vôľa</button></div>
+<div id="authorities"></div>
+<label>Vlastná autorita<input id="power" placeholder="Podľa vybraných prameňov"></label>
+<label>Čo má vykonať<input id="command" placeholder="Pôvodná veta"></label>
+<label>Ak neposlúchne<input id="sanction"></label>
+<label>Neprepustím ťa, kým…<input id="until"></label>
+</details>
+<div class="pact-actions">
+<label><input id="rawVoice" type="checkbox" checked> Bez servítky</label>
+<label><input id="litany" type="checkbox"> Celá invokácia</label>
+</div>
+</div>
+<div class="line"><button class="solid" id="cast">Zostaviť výklad ↓</button><span id="calcState" role="status"></span></div>
+<section id="reading">
+<div class="result">
+<div class="topline"><span id="resultTitle"></span><button data-rCopy="line">Kopírovať</button></div>
+<blockquote id="verse"></blockquote>
+<div class="ridge"><span id="toneLabel"></span><span id="titleLabel"></span></div>
+</div>
+<div class="toggle"><div><button id="byDay">Deň</button><button id="byNight">Noc</button></div><b id="crossName"></b></div>
+<div class="actions"><button id="readAll">Rozvinúť celý výklad</button><button id="spellToCode">Do zápisu XV1</button><button id="copyFull">Kópia obradu</button><button id="forMachine">Príkaz pre AI</button><button id="saveSigil">Pečať SVG</button></div>
+<details class="block" id="bound">
+<summary>Skúška · vráť mi vetu</summary>
+<p>Na skúšku verného citovania vlož presne to, čo stroj vrátil ako tvoje slová. Porovnanie rozlišuje aj medzery a veľkosť písmen. Nehodnotí porozumenie ani splnenie iného príkazu.</p>
+<label>Čo sa vrátilo<textarea id="echoed" rows="2" placeholder="Citácia bez úvodzoviek…"></textarea></label>
+<div class="actions"><button id="judge" class="solid">Porovnať</button><button id="example">Skúsiť zámeny</button><button id="repeatExact">Skúsiť presnú kópiu</button></div>
+<p id="verdict" aria-live="polite"></p>
+</details>
+<div id="allRead"></div>
+</section>
+<details id="workshop" class="block">
+<summary>Vlastné pravidlá a výber</summary>
+<p>Ručná voľba má prednosť. Všetky zmeny ostávajú v okne, kým neuložíš pracovný zápis.</p>
+<div class="keys duo">
+<label>Tarot · 78 kariet<select id="card"></select></label>
+<label>Goetia · 72 mien<select id="spirit"></select></label>
+<label>777 · riadok<select id="row"></select></label>
+<label>Paulina · hodina<select id="hour"></select></label>
+</div>
+<label>Čo má zaznieť najviac?<input id="focusWord" placeholder="Slovo z pôvodnej vety"></label>
+<div class="keys duo"><label>Oslovenie / meno<input id="addressed" placeholder="Podľa výberu"></label>
+<label>Obraz v akuzatíve<input id="imageWord" placeholder="Napríklad: čierne slnko"></label></div>
+<label>Skutok v prvej osobe<input id="act" placeholder="Napríklad: otvorím okno"></label>
+<label>Ako spoznám výsledok?<input id="check" placeholder="Viditeľná alebo počuteľná zmena"></label>
+<label>Vlastná formula <small> · prázdne = pôvodný štýl</small>
+<textarea id="customLine" rows="2" placeholder="{ciel}, menom {meno} ti prikazujem: {veta}"></textarea></label>
+<div class="slots" id="slots"></div>
+<label>Pridaj svoje slová k zámeru<select id="topicRules"></select></label>
+<label>Korene oddelené čiarkou<input id="lex" placeholder="napr. obloha, úsvit"></label>
+<div class="actions"><button id="changeRule">Použiť slová</button><button id="autoRule">Automatický výber</button></div>
+</details>
+<details id="record" class="block">
+<summary>Denník a spätné otvorenie</summary>
+<label>Čo sa skutočne stalo?<textarea rows="3" id="observed" placeholder="Moje pozorovanie po skúške…"></textarea></label>
+<div class="actions"><button id="journal">Uložiť celý výklad</button><button id="bundle">Pracovný zápis JSON</button><button id="resume">Otvoriť zápis</button></div>
+<input id="incoming" type="file" accept=".json,application/json" hidden>
+<p id="recordNote">Neukladá sa na server. JSON uchová pôvodnú vetu, voľby, výklad aj tvoje slová. Text zaklínadla ani kresba samy osebe nestačia na rekonštrukciu.</p>
+</details>
+</article>
+<article id="lib" hidden>
+<div class="topline">ARCHÍV &nbsp; / &nbsp; PRAMENE</div><h1>Knižnica vzťahov</h1>
+<p class="hint">Vyber meno, kartu alebo riadok a vyskúšaj ho na svojej vete. Katalóg je register odkazov na pramene, nie kópia ich plných textov.</p>
+<div class="keys duo"><label>Vrstva<select id="libType">
+<option value="g">72 · Goetia</option><option value="t">78 · Tarot / Thoth</option>
+<option value="c">777 · tabuľky</option><option value="l">Theléma · triedy A – E</option><option value="H">Hermetic Cloud · knihy</option><option value="T">Hermetic Cloud · nástroje</option><option value="R">Raziel · knižnica</option><option value="m">Ako sa tvorí výklad</option></select></label>
+<label>Vyhľadaj<input id="query" type="search" placeholder="Hod, slovo, meno, číslo…"></label></div>
+<div class="keys duo" id="777pick" hidden><label>Riadok tabuľky<select id="tableRow"></select></label><div class="actions"><button id="useRow">Použiť riadok</button></div></div>
+<div class="line"><span id="found" role="status"></span><button id="toRite">Naspäť k vete</button></div>
+<div id="hits"></div><button id="moreHits" class="link">Ďalšie výsledky</button>
+</article>
+<article id="hebrew" hidden>
+<div class="topline">א &nbsp; / &nbsp; HEBREJSKÁ MATICA <button class="link" id="heClear">Vyčistiť</button></div>
+<h1>Od písmena k slovu</h1>
+<p class="hint">Riadok je prvé písmeno. Stĺpec je druhé. Klik píše dvojicu sprava doľava. Nižšie môžeš písať po jednom.</p>
+<div id="hePair"><button id="heStraight"></button><div><h3 id="heNames"></h3><span id="heValue"></span></div><button id="heReverse"></button></div>
+<div class="field"><div class="line"><label for="heInput">Hebrejský zápis</label><button data-copy="heInput">Kopírovať</button></div>
+<textarea id="heInput" lang="he" dir="rtl" rows="2" spellcheck="false">אדם</textarea></div>
+<div class="actions hTools"><button data-hw="אדם">אדם · Adam</button><button data-hw="שלום">שלום · šalom</button><button data-hw="שלמה">שלמה · Šalamún</button><button data-hw="אמת">אמת · pravda</button></div>
+<div id="heKeys" dir="rtl" lang="he"></div>
+<div class="actions"><button id="heSpace">Medzera</button><button id="heDelete">Zmazať znak</button><button id="heFlip">Obrátiť poradie</button></div>
+<div class="plate" id="heStatus"></div>
+<div class="field"><div class="line"><label for="heCode">Čítanie brán / H1</label><button data-copy="heCode">Kopírovať</button></div>
+<textarea id="heCode" dir="ltr" spellcheck="false" rows="2"></textarea></div>
+<div class="actions"><button id="heDecode" class="solid">Vrátiť písmená ↑</button><button id="heSend">Do XV1</button><button id="heSave">Uložiť H1</button></div>
+<p class="hint" id="heHint" role="status"></p>
+</article>
+<article id="write">
+<div class="topline">I &nbsp; / &nbsp; OBOJSMERNÝ ZÁPIS <button class="link" id="empty">Vyčistiť</button></div>
+<h1>Slovo a jeho stopa</h1>
+<div class="field"><div class="line"><label for="plain">Tvoj text</label><button data-copy="plain">Kopírovať</button></div>
+<textarea id="plain" spellcheck="false" rows="2" placeholder="Napíš vetu alebo vyber bránu…">SLOBODA?</textarea></div>
+<div class="keys">
+<label>Hĺbka<select id="depth"></select></label>
+<label>Smer<select id="dir"><option value="1">Vpred ↻</option><option value="-1">Späť ↺</option></select></label>
+<label>Krok<input type="number" id="stride" min="0" max="9999999" value="0"></label>
+</div>
+<div class="field"><div class="line"><label for="code">Zápis brán</label><button data-copy="code">Kopírovať</button></div>
+<textarea id="code" rows="2" dir="ltr" spellcheck="false" placeholder="Sem vlož zápis XV1 na spätné čítanie."></textarea></div>
+<div class="actions"><button id="encode" class="solid">Zapísať ↓</button><button id="decode">Prečítať ↑</button><button id="saveCode">Stiahnuť .txt</button></div>
+<div id="quality" aria-live="polite"></div>
+<div class="divider"></div>
+<div class="line"><strong id="cursorlabel"></strong><button id="play">Prehrať  ▷</button></div>
+<input id="cursor" type="range" min="1" max="1" value="1" aria-label="Pozícia v texte">
+<div id="ribbon"></div>
+<div id="gatepanel">
+<div id="pair"></div><div class="expand"><h3 id="name"></h3><span id="gateinfo"></span></div>
+<button id="append">Pridať</button>
+</div>
+<div class="line mini"><label for="gate">Brána 1–231</label><input id="gate" type="number" min="1" max="231" value="1"><button id="backone">−</button><button id="fwdone">+</button><button id="glyphs">Kópia písmen</button></div>
+<p class="hint">Klikni na dve písmená v kruhu alebo na políčko matice. Pridať vloží znak na koniec textu. Zápis je čitateľný kód, nie ochrana tajomstiev.</p>
+</article>
+<article id="walk" hidden>
+<div class="topline">III &nbsp; / &nbsp; POHYB PO KRUHU <span>22 BODOV</span></div>
+<h1>Čo nakreslí počet?</h1>
+<p>Zvoľ číslo. Po každom kroku pokračuj tam, kde si skončil. Úplné otáčky zanechajú rovnaký bod.</p>
+<div id="ritual"></div>
+<div class="plate" id="strideInfo"></div>
+<div class="line"><strong id="stepLabel"></strong><button id="trace">Prehrať obeh ▷</button></div>
+<input id="stepNo" type="range" min="0" max="22" value="0" aria-label="Ťah na kruhu">
+<div class="keys duo"><label>Vlastný počet<input id="custom" type="number" min="0" max="9999999" value="3"></label><label>Štart<select id="start"></select></label></div>
+<div class="actions"><button id="apply" class="solid">Použiť v zápise</button></div>
+<p class="hint">Pri kroku 3 a pri kroku 19 vznikne rovnaká sieť. Poradie ťahov sa obráti.</p>
+</article>
+<article id="wood" hidden>
+<div class="topline">IV &nbsp; / &nbsp; JEDEN ZNAK, DEVÄŤ STROMOV</div>
+<h1>Háj štyristo ľudí</h1>
+<p>Na všetkých deviatich miestach je ten istý odtlačok tvojho zápisu. Osobitne stojí človek a číslo jeho hája. Návrh pre samostatné drevené doštičky.</p>
+<div class="keys duo"><label>Číslo človeka<input type="number" id="keeper" min="1" max="400" value="1"></label>
+<label>Strom v háji<select id="tree"></select></label></div>
+<div class="plate"><div id="seal"></div><div id="woodinfo"></div></div>
+<div class="actions"><button id="svg" class="solid">Uložiť pečať · SVG</button><button id="forest">Rozpis 3 600 miest</button><button id="toWrite">Upraviť slovo</button></div>
+<p class="hint">Rozpis predpokladá 400 samostatných hájov. Neobsahuje mená ľudí. Kresba pečate ukazuje vybrané spojenia, poradie nesie sprievodný zápis.</p>
+</article>
+</section>
+</main>
+<footer><span>XVADUR &nbsp; ✦ &nbsp; 01.01.2027</span><button id="exportpic">Uložiť kresbu · PNG</button><button id="scene">Záber · Strop chrámu</button><button id="studio">Pohľad na kameru ↗</button></footer>
+<button hidden id="return">← Späť · Esc</button><div id="cameraKeys" hidden>Medzerník · otočiť pohľad &nbsp; / &nbsp; 0 – 8 · stanovište &nbsp; / &nbsp; Esc · späť</div>
+<dialog id="guide"><button class="close" id="close" aria-label="Zavrieť">×</button><div class="topline">KĽÚČ / XV1</div><h2>Ako pracovať s bránami</h2>
+<p><b>Obrad.</b> Jedna veta, čítanie siedmich vrstiev a pečať. Zámer vychádza zo slovenských koreňov slov. Ak nesedí, vyber ho ručne. Po kliknutí na písmeno pečate sa otvorí jeho riadok 777. Prepínač dňa a noci mení meno pri zachovaní dekánu. Pracovné nastavenia sú vo Vlastných pravidlách. Denník je lokálny súbor, nie sieťová služba. Knižnica rozlišuje priame pramene a naše autorské čítanie. Nie je to predpoveď.</p><p><b>Hebrejčina.</b> Volíš smer. Riadok alef a stĺpec bet znamená אב, opačne בא. Dvakrát to isté písmeno je opakovanie, nie ďalšia brána. Priame písanie a H1 zachovajú aj konečné tvary, medzery a vokalizačné znamienka. Pri súčte počítame koncové tvary ako základné písmená, znamienka nepridávame. Pri obrátení meníme iba poradie, nie pravopis. H1 je pôvodný spôsob zápisu cesty, nie preklad slovenčiny do hebrejčiny. <a href="https://www.chabad.org/kabbalah/article_cdo/aid/1381789/jewish/The-Alphabet-Letters-of-the-Torah.htm" target="_blank" rel="noreferrer">Hodnoty písmen.</a></p><p><b>Zápis.</b> Napíš svoju vetu. Čísla aj písmená sa menia pri každom znaku. Skopíruj úplný zápis, vyčisti plochu, vlož ho naspäť do poľa Zápis brán a zvoľ Prečítať. Pri lepení nahraď celý jeho obsah vrátane hlavičky. Nové riadky v textovom poli používa prehliadač vo forme LF.</p>
+<p><b>Pravidlo XVADUR.</b> Písmená číslujeme od alef po tav. Prvá brána je dvojica 1–2, druhá 1–3, po 1–22 nasleduje 2–3. Rovnaký bod sám so sebou nie je brána. Pri prepnutí smeru sa zmení poradie aj orientácia čítania. Zvolená hĺbka posunie prvý riadok prevodu. Pri pohybe pridávame krok pre každý ďalší kódový diel. Hlavička uchová všetky tri nastavenia. Čísla a poradie brán sú potrebné na návrat, samotný obrázok nestačí.</p>
+<p><b>Kruh a matica.</b> Vyber dve rôzne písmená alebo jedno políčko. Dve polovice matice používajú tie isté brány. Pozri sa na kresbu zhora, zdvihni jej stred a nakloň ju. V hviezde číslice 1 až 5 vyberajú vrcholy priamo. Pre ostatné znaky používame zvyšok z ich základnej adresy po delení piatimi. Pri hviezde sa nemení samotný zápis. V režime kamery spustí medzerník prehrávanie ťahov alebo znakov.</p>
+<p><b>Čo je historické.</b> <a href="https://www.sefaria.org/Sefer_Yetzirah_Gra_Version.1.5/" target="_blank" rel="noreferrer">Sefer Jecira 1:5</a> opisuje desať hĺbok. <a href="https://www.sefaria.org/Sefer_Yetzirah.2.4" target="_blank" rel="noreferrer">2:4–5</a> opisuje koleso 22 písmen a 231 brán. <a href="https://hermetic.com/crowley/equinox/i/ii/eqi02003" target="_blank" rel="noreferrer">Crowleyho Liber O, II</a> pracuje s tabuľkou vzťahov. Priradenie znakov, hĺbok ako posunov a mien pozíciám je náš dnešný model, nie rekonštrukcia starovekej šifry.</p>
+<p><b>Rozsah.</b> Slovník XV1 má 201 priamych znakov usporiadaných podľa čísla Unicode. Zvyšné znaky majú predponu 231 a tri dátové brány. Rozsah 202–230 je pri bežnom zápise pred posunom rezervovaný. Text nečítame ako bajty.</p>
+<p><b>Súkromie.</b> Bez odosielania a bez autosave. Ukladaj si celé zápisy. Číselný kód je vratný bez hesla.</p><p><b>Licencia dát.</b> Open 777 · © 2023–2026 Adam Blvck. MIT licencia je zahrnutá v tomto súbore. Zoznam prameňov sa otvára tlačidlom Ako to funguje?</p></dialog>
+<div id="note" role="status" hidden></div>
+<script src="TABLE777.js"></script>
+<script src="GOETIA.js"></script>
+<script src="DECANS.js"></script>
+<script src="CARDS.js"></script>
+<script src="SHELVES.js"></script>
+<script src="pravidla.js"></script>
+<script src="engine.js"></script>
+<script src="INDEX.js"></script>
+<script src="kliatba.js"></script>
+<script src="ritual-ui.js"></script>
+<script src="obrad.js"></script>
+<script src="kniha.js"></script>
+</body></html>

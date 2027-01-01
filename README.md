@@ -4,6 +4,7 @@ Prvé samostatné verejné vydanie Atlasu XVADUR. Spája Adamov inventár znakov
 
 [Otvoriť atlas](https://rudavsky.xvadur.com/) · [Inventár symbolov](https://rudavsky.xvadur.com/#/symboly) · [Knižnica](https://rudavsky.xvadur.com/#/kniznica)
 
+- [Autogrimoár · 231 brán](public/autogrimoar/README.md) — veta, sila príkazu, tarot a mená, pečať a spätné čítanie. Trasa `#/autogrimoar` po zostavení atlasu.
 - [Integrácia](https://rudavsky.xvadur.com/#/integracia) — sedem minút vpísaného času v ôsmich vrstvách. Pohyb trvá 4,047 sekundy, čo je odstup medzi prijatím dvoch správ.
 - [Levicorpus](https://rudavsky.xvadur.com/#/levicorpus) — priestorová kresba v siedmich rovinách a [sieť súvislostí](https://rudavsky.xvadur.com/#/222).
 - [Ľavá ruka](https://rudavsky.xvadur.com/#/ruka) a [Emócie I](https://rudavsky.xvadur.com/#/diela) — kresba v čase a kinetická plastika.

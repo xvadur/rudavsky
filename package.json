@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test scripts/test.mjs"
+    "test": "node --test scripts/test.mjs scripts/autogrimoar.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.2",
